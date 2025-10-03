@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment RELZZY</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            background-attachment: fixed;
+        }
+        
+        .container {
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .logo-container {
+            margin: 20px 0 30px;
+        }
+        
+        .logo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background-image: url('https://files.catbox.moe/kd9ncz.jpg');
+            background-size: cover;
+            background-position: center;
+            margin: 0 auto;
+            position: relative;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+            animation: outline-glow 5s infinite;
+        }
+        
+        @keyframes outline-glow {
+            0%, 40% {
+                box-shadow: 0 0 20px #ff0033, 0 0 30px #ff0033, 0 0 40px #ff0033;
+            }
+            41%, 70% {
+                box-shadow: 0 0 20px #00ff33, 0 0 30px #00ff33, 0 0 40px #00ff33;
+            }
+            71%, 100% {
+                box-shadow: 0 0 20px #ffffff, 0 0 30px #ffffff, 0 0 40px #ffffff;
+            }
+        }
+        
+        h1 {
+            font-weight: bold;
+            margin: 15px 0;
+            font-size: 28px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+        
+        .channel {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .channel a {
+            color: #4CAF50;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 18px;
+        }
+        
+        .payment-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .payment-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+        
+        .payment-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .payment-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+        
+        .payment-title {
+            font-weight: bold;
+            font-size: 20px;
+        }
+        
+        .dana-number {
+            font-size: 22px;
+            font-weight: bold;
+            margin: 15px 0;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px;
+            border-radius: 8px;
+            letter-spacing: 1px;
+        }
+        
+        .copy-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        
+        .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .qris-image {
+            width: 200px;
+            height: 200px;
+            margin: 10px auto;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+        
+        .qris-image:hover {
+            transform: scale(1.05);
+        }
+        
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 140px;
+            background-color: #555;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -75px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .tooltip .tooltiptext::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: #555 transparent transparent transparent;
+        }
+        
+        .tooltip.show .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+        
+        .notice {
+            margin-top: 30px;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        /* Styling untuk semua teks agar bold */
+        body {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo-container">
+            <div class="logo"></div>
+            <h1>PAYMENT RELZZY</h1>
+        </div>
+        
+        <div class="channel">
+            <p>CH ALL STOK / TESTI RELZZY</p>
+            <a href="https://whatsapp.com/channel/0029VbBMt7OFsn0lpou01b2h" target="_blank">
+                https://whatsapp.com/channel/0029VbBMt7OFsn0lpou01b2h
+            </a>
+        </div>
+        
+        <div class="payment-methods">
+            <div class="payment-card">
+                <div class="payment-header">
+                    <div class="payment-logo" style="background-image: url('https://files.catbox.moe/wg0xgl.png');"></div>
+                    <div class="payment-title">DANA</div>
+                </div>
+                <div class="dana-number">081230772772</div>
+                <div class="tooltip">
+                    <button class="copy-btn" onclick="copyDanaNumber()">Salin</button>
+                    <span class="tooltiptext">Tersalin!</span>
+                </div>
+            </div>
+            
+            <div class="payment-card">
+                <div class="payment-header">
+                    <div class="payment-logo" style="background-image: url('https://files.catbox.moe/kzs548.png');"></div>
+                    <div class="payment-title">QRIS</div>
+                </div>
+                <img src="https://files.catbox.moe/okob5m.png" alt="QRIS" class="qris-image" onclick="openQris()">
+                <p>Klik QRIS untuk memperbesar</p>
+            </div>
+        </div>
+        
+        <div class="notice">
+            <p>Terima kasih telah berbelanja di RELZZY</p>
+        </div>
+    </div>
+
+    <script>
+        function copyDanaNumber() {
+            const danaNumber = "081230772772";
+            
+            // Menggunakan Clipboard API modern [citation:3][citation:6][citation:8]
+            navigator.clipboard.writeText(danaNumber).then(() => {
+                // Menampilkan tooltip [citation:3]
+                const tooltip = document.querySelector('.tooltip');
+                tooltip.classList.add('show');
+                
+                setTimeout(() => {
+                    tooltip.classList.remove('show');
+                }, 2000);
+            }).catch(err => {
+                console.error('Gagal menyalin: ', err);
+                alert('Gagal menyalin nomor, silakan salin manual: ' + danaNumber);
+            });
+        }
+        
+        function openQris() {
+            window.open('https://files.catbox.moe/okob5m.png', '_blank');
+        }
+    </script>
+</body>
+</html>
